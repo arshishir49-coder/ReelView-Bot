@@ -1,55 +1,55 @@
 # 🎬 ReelView Bot
 
-Instagram Reel-এর ভিউ **ট্র্যাক ও রিপোর্ট** করার একটি Telegram বট। Python 3.11+, `python-telegram-bot` (async) এবং SQLite দিয়ে তৈরি। বাংলা ও ইংরেজি দুই ভাষাই সাপোর্ট করে।
+A Telegram bot that **tracks and reports** Instagram Reel view progress. Built with Python 3.11+, `python-telegram-bot` (async) and SQLite. The bot interface supports Bangla and English.
 
-> ⚠️ **ন্যায্য ব্যবহার নীতি**
-> এই বট শুধু আপনার Reel যে **আসল (অর্গানিক) ভিউ** পায় তা ট্র্যাক করে। এটি ভুয়া ভিউ তৈরি করে না, অটোমেটেড ভিউয়ার অ্যাকাউন্ট ব্যবহার করে না, Instagram-এর মেট্রিক্স ম্যানিপুলেট করে না এবং কোনো নিরাপত্তা ব্যবস্থা এড়ায় না। লগইন, কুকি বা প্রাইভেট API-ও ব্যবহার করে না।
+> ⚠️ **Fair use policy**
+> This bot only tracks the **real, organic views** your Reel earns. It does not generate fake views, use automated viewer accounts, manipulate Instagram metrics or bypass any security measure. It also never uses logins, cookies or private APIs.
 
 ---
 
-## ✨ ফিচার
+## ✨ Features
 
-| বিভাগ | কী আছে |
+| Area | What you get |
 |---|---|
-| **ইন্টারফেস** | ইনলাইন কিবোর্ড, পরিষ্কার নেভিগেশন, বাংলা + English |
-| **Reel ম্যানেজমেন্ট** | লিংক জমা, যাচাই (validation), পাবলিক তথ্য দেখানো, ডুপ্লিকেট ঠেকানো |
-| **ভিউ লক্ষ্য** | 1,000 / 5,000 / 10,000 / 50,000 / 100,000 / কাস্টম |
-| **প্রগ্রেস** | Reel URL, বর্তমান ভিউ, লক্ষ্য, বাকি, শতাংশ বার, সম্পন্ন/চলমান অবস্থা |
-| **ইউজার ড্যাশবোর্ড** | মোট Reel, সম্পন্ন লক্ষ্য, চলমান লক্ষ্য, কার্যকলাপের ইতিহাস |
-| **অ্যাডমিন ড্যাশবোর্ড** | মোট/সক্রিয় ইউজার, Reel সংখ্যা, ইউজার ব্যান/আনব্যান, সেটিংস, ব্রডকাস্ট |
-| **ডাটাবেস** | SQLite (ইউজার, Reel, লক্ষ্য, প্রগ্রেস, ইতিহাস) |
-| **প্রযুক্তি** | async, লগিং (ফাইল + কনসোল), এরর হ্যান্ডলিং, `.env` দিয়ে টোকেন |
+| **Interface** | Inline keyboards, clean navigation, Bangla + English |
+| **Reel management** | Submit links, URL validation, public info display, duplicate protection |
+| **View targets** | 1,000 / 5,000 / 10,000 / 50,000 / 100,000 / Custom |
+| **Progress** | Reel URL, current views, target, remaining, progress bar and percentage, completion status |
+| **User dashboard** | Total Reels, completed targets, pending targets, activity history |
+| **Admin dashboard** | Total and active users, Reel count, ban/unban, bot settings, broadcast announcements |
+| **Database** | SQLite (users, Reels, targets, progress, history) |
+| **Engineering** | Async, logging (console + rotating file), error handling, token via `.env` |
 
-### ভিউ সংখ্যা কীভাবে আসে?
+### Where do the view counts come from?
 
-Instagram বেশিরভাগ সময় লগইন ছাড়া ভিউ সংখ্যা দেখায় না। তাই বট এভাবে কাজ করে:
+Instagram usually hides view counts from logged-out visitors. The bot therefore works like this:
 
-1. **স্বয়ংক্রিয়:** পাবলিক পেজে সংখ্যা পাওয়া গেলে বট নিজেই পড়ে নেয় (`(স্বয়ংক্রিয়ভাবে পাওয়া)` লেবেল)।
-2. **ম্যানুয়াল:** না পেলে **✍️ ভিউ আপডেট** বাটনে চেপে Instagram **Insights**-এর সংখ্যাটি লিখে দিতে হয় (`(আপনার দেওয়া)` লেবেল)।
+1. **Automatic:** if the public page exposes a view count, the bot reads it (labelled `auto-detected`).
+2. **Manual:** otherwise the owner taps **Update Views** and types the number from their own Instagram Insights (labelled `entered by you`).
 
-বট কখনও আন্দাজে ভিউ দেখায় না — উৎস সবসময় লেবেলে লেখা থাকে।
+The bot never guesses a number, and the source is always shown.
 
 ---
 
-## 📁 প্রজেক্ট স্ট্রাকচার
+## 📁 Project structure
 
 ```
 ReelView-Bot/
-├── bot.py                  # এন্ট্রি পয়েন্ট (হ্যান্ডলার রেজিস্ট্রেশন, লগিং)
-├── config.py               # .env থেকে কনফিগারেশন
-├── database.py             # SQLite লেয়ার (async-safe)
-├── texts.py                # বাংলা + English সব টেক্সট
-├── utils.py                # ফরম্যাটিং, সংখ্যা পার্সিং, প্রগ্রেস হিসাব
+├── bot.py                  # Entry point (handler registration, logging)
+├── config.py               # Configuration loaded from .env
+├── database.py             # SQLite layer (async-safe)
+├── texts.py                # All Bangla + English strings
+├── utils.py                # Formatting, number parsing, progress maths
 ├── handlers/
-│   ├── common.py           # গার্ড (ban/maintenance/admin), respond()
-│   ├── start.py            # /start, মেনু, ভাষা, টেক্সট রাউটার
-│   ├── reels.py            # Reel যোগ, লক্ষ্য, রিফ্রেশ, ভিউ আপডেট, মুছুন
-│   ├── dashboard.py        # ইউজার ড্যাশবোর্ড ও ইতিহাস
-│   └── admin.py            # অ্যাডমিন প্যানেল
+│   ├── common.py           # Access guard (ban/maintenance/admin), respond()
+│   ├── start.py            # /start, menu, language, text router
+│   ├── reels.py            # Add Reel, targets, refresh, update views, delete
+│   ├── dashboard.py        # User dashboard and history
+│   └── admin.py            # Admin panel
 ├── keyboards/
-│   └── menus.py            # সব ইনলাইন কিবোর্ড
+│   └── menus.py            # All inline keyboards
 ├── services/
-│   └── instagram.py        # URL যাচাই + পাবলিক তথ্য পড়া
+│   └── instagram.py        # URL validation + reading public info
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
@@ -58,17 +58,17 @@ ReelView-Bot/
 
 ---
 
-## 🚀 ইনস্টলেশন (কম্পিউটার)
+## 🚀 Installation (desktop / laptop)
 
-### ১) বট টোকেন নিন
-1. Telegram-এ [@BotFather](https://t.me/BotFather) খুলুন → `/newbot`।
-2. নাম ও ইউজারনেম দিন (ইউজারনেম `bot` দিয়ে শেষ হতে হবে)।
-3. যে **টোকেন** দেবে সেটি কপি করুন।
-4. আপনার নিজের Telegram ID জানতে [@userinfobot](https://t.me/userinfobot) থেকে `/start` দিন।
+### 1. Get a bot token
+1. Open [@BotFather](https://t.me/BotFather) in Telegram and send `/newbot`.
+2. Choose a name and a username (the username must end in `bot`).
+3. Copy the **token** BotFather gives you.
+4. Get your own numeric Telegram ID from [@userinfobot](https://t.me/userinfobot) (send `/start`).
 
-### ২) প্রজেক্ট চালু করুন
+### 2. Set up the project
 ```bash
-git clone https://github.com/YOUR_USERNAME/ReelView-Bot.git
+git clone https://github.com/arshishir49-coder/ReelView-Bot.git
 cd ReelView-Bot
 
 python3 -m venv .venv
@@ -79,56 +79,57 @@ pip install -r requirements.txt
 cp .env.example .env               # Windows: copy .env.example .env
 ```
 
-`.env` ফাইল খুলে লিখুন:
+Open `.env` and fill in:
 ```env
 BOT_TOKEN=1234567890:AAExxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ADMIN_IDS=123456789
 ```
 
-বট চালান:
+### 3. Run the bot
 ```bash
 python bot.py
 ```
-কনসোলে `Bot started as @your_bot` দেখলে Telegram-এ গিয়ে `/start` দিন। 🎉
+When the console prints `Bot started as @your_bot`, open Telegram and send `/start`. 🎉
 
-> অ্যাডমিন প্যানেল খুলতে `ADMIN_IDS`-এ থাকা অ্যাকাউন্ট থেকে `/admin` দিন বা মেনুর **🛠 অ্যাডমিন প্যানেল** চাপুন।
+> To open the admin panel, send `/admin` from an account listed in `ADMIN_IDS`, or tap **🛠 Admin Panel** in the main menu.
 
 ---
 
-## 🐙 GitHub-এ আপলোড
+## 🐙 Publishing to GitHub
 
-1. [github.com/new](https://github.com/new)-এ গিয়ে `ReelView-Bot` নামে একটি রিপোজিটরি বানান (README/gitignore যোগ করবেন না)।
-2. প্রজেক্ট ফোল্ডারে:
+1. Create an empty repository on [github.com/new](https://github.com/new) (do not add a README or .gitignore).
+2. In the project folder:
 
 ```bash
 git init
 git add .
-git status                  # নিশ্চিত হন .env তালিকায় নেই!
+git status                  # make sure .env is NOT listed!
 git commit -m "Initial commit: ReelView Bot"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/ReelView-Bot.git
 git push -u origin main
 ```
 
-🔐 **নিরাপত্তা:** `.env` ফাইল `.gitignore`-এ আছে, তাই আপলোড হবে না। ভুলে টোকেন পাবলিক হয়ে গেলে সঙ্গে সঙ্গে @BotFather-এ `/revoke` দিয়ে নতুন টোকেন নিন।
+If Git asks for a password, use a **Personal Access Token** (GitHub → Settings → Developer settings → Personal access tokens), not your account password.
+
+🔐 **Security:** `.env` is listed in `.gitignore`, so it is never uploaded. If a token ever leaks, send `/revoke` to @BotFather immediately and use the new one.
 
 ---
 
-## 📱 Android Termux-এ ডিপ্লয়
+## 📱 Deploying on Android with Termux
 
-> Termux **F-Droid** থেকে ইনস্টল করুন (Play Store-এর ভার্সন পুরনো)।
+> Install Termux from **F-Droid** (the Play Store version is outdated).
 
-### ১) প্রস্তুতি
+### 1. Prepare Termux
 ```bash
 pkg update && pkg upgrade -y
 pkg install python git nano tmux -y
-termux-setup-storage              # দরকার হলে স্টোরেজ পারমিশন
 ```
 
-### ২) প্রজেক্ট নামান ও ইনস্টল করুন
+### 2. Download and install the project
 ```bash
 cd ~
-git clone https://github.com/YOUR_USERNAME/ReelView-Bot.git
+git clone https://github.com/arshishir49-coder/ReelView-Bot.git
 cd ReelView-Bot
 
 python -m venv .venv
@@ -137,25 +138,27 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### ৩) কনফিগারেশন
+> If cloning asks for a username and password, the repository is private. Make it public, or use a Personal Access Token as the password.
+
+### 3. Configure
 ```bash
 cp .env.example .env
-nano .env                         # BOT_TOKEN ও ADMIN_IDS লিখুন
-# সেভ: CTRL+O → Enter, বের হওয়া: CTRL+X
+nano .env                         # fill in BOT_TOKEN and ADMIN_IDS
+# Save: CTRL+O, Enter. Exit: CTRL+X
 ```
 
-### ৪) চালু করুন (ব্যাকগ্রাউন্ডে)
+### 4. Run in the background
 ```bash
-termux-wake-lock                  # ফোন স্লিপে গেলেও যেন বন্ধ না হয়
+termux-wake-lock                  # keep running when the screen sleeps
 tmux new -s reelview
 source .venv/bin/activate
 python bot.py
 ```
-`CTRL+B` চেপে ছেড়ে দিয়ে `D` চাপলে বট ব্যাকগ্রাউন্ডে চলতে থাকবে। আবার দেখতে: `tmux attach -t reelview`।
+Press `CTRL+B`, release, then press `D` to detach; the bot keeps running. Re-attach with `tmux attach -t reelview`.
 
-### ৫) ফোন রিস্টার্টে অটো-স্টার্ট (ঐচ্ছিক)
-1. F-Droid থেকে **Termux:Boot** ইনস্টল করে একবার খুলুন।
-2. স্ক্রিপ্ট বানান:
+### 5. Auto-start after a phone reboot (optional)
+1. Install **Termux:Boot** from F-Droid and open it once.
+2. Create the script:
 ```bash
 mkdir -p ~/.termux/boot
 nano ~/.termux/boot/reelview.sh
@@ -171,47 +174,47 @@ python bot.py >> logs/boot.log 2>&1
 chmod +x ~/.termux/boot/reelview.sh
 ```
 
-### 💡 Termux টিপস
-- ব্যাটারি সেটিংসে Termux-কে **Unrestricted / No optimization** করে দিন, নইলে Android বট বন্ধ করে দিতে পারে।
-- আপডেট নিতে: `cd ~/ReelView-Bot && git pull && pip install -r requirements.txt`, তারপর বট রিস্টার্ট।
-- ডাটাবেস ব্যাকআপ: `cp data/reelview.db ~/storage/shared/reelview-backup.db`
+### Termux tips
+- Set Termux to **Unrestricted / No optimization** in the Android battery settings, or Android may kill the bot.
+- To update: `cd ~/ReelView-Bot && git pull && pip install -r requirements.txt`, then restart the bot.
+- Back up the database: `cp data/reelview.db ~/storage/shared/reelview-backup.db` (run `termux-setup-storage` once first).
 
 ---
 
-## 🔧 কনফিগারেশন তালিকা (`.env`)
+## 🔧 Configuration (`.env`)
 
-| ভ্যারিয়েবল | ডিফল্ট | বিবরণ |
+| Variable | Default | Description |
 |---|---|---|
-| `BOT_TOKEN` | — | **আবশ্যক।** @BotFather-এর টোকেন |
-| `ADMIN_IDS` | খালি | কমা দিয়ে আলাদা অ্যাডমিন ID |
-| `DEFAULT_LANGUAGE` | `bn` | নতুন ইউজারের ডিফল্ট ভাষা (`bn`/`en`) |
-| `DB_PATH` | `data/reelview.db` | SQLite ফাইলের পথ |
-| `MAX_REELS_PER_USER` | `20` | প্রতি ইউজারে সর্বোচ্চ Reel (বটের ভেতর থেকেও বদলানো যায়) |
-| `REFRESH_COOLDOWN_SECONDS` | `30` | একই Reel দ্রুত বারবার রিফ্রেশ ঠেকায় |
+| `BOT_TOKEN` | — | **Required.** Token from @BotFather |
+| `ADMIN_IDS` | empty | Comma-separated Telegram IDs of admins |
+| `DEFAULT_LANGUAGE` | `bn` | Default language for new users (`bn` / `en`) |
+| `DB_PATH` | `data/reelview.db` | SQLite file location |
+| `MAX_REELS_PER_USER` | `20` | Default Reel limit per user (admins can change it inside the bot) |
+| `REFRESH_COOLDOWN_SECONDS` | `30` | Minimum wait between refreshes of the same Reel |
 | `LOG_LEVEL` | `INFO` | `DEBUG` / `INFO` / `WARNING` / `ERROR` |
 
-লগ ফাইল: `logs/bot.log` (অটো-রোটেট হয়)।
+Logs are written to `logs/bot.log` (rotated automatically).
 
 ---
 
-## 🛠 সমস্যা সমাধান
+## 🛠 Troubleshooting
 
-| সমস্যা | সমাধান |
+| Problem | Fix |
 |---|---|
-| `BOT_TOKEN is missing` | `.env` ফাইল বানিয়ে টোকেন বসান |
-| `/admin` কাজ করছে না | `ADMIN_IDS`-এ আপনার সঠিক সংখ্যার ID আছে কিনা দেখুন, বট রিস্টার্ট দিন |
-| `Conflict: terminated by other getUpdates` | একই টোকেনে দুটি বট চলছে — একটি বন্ধ করুন |
-| ভিউ সবসময় "পাওয়া যায়নি" | স্বাভাবিক — Instagram লগইন চায়। **✍️ ভিউ আপডেট** দিয়ে Insights-এর সংখ্যা দিন |
-| Termux-এ কিছুক্ষণ পর বট বন্ধ | `termux-wake-lock` দিন ও ব্যাটারি অপ্টিমাইজেশন বন্ধ করুন |
+| `BOT_TOKEN is missing` | Create the `.env` file and set your token |
+| `/admin` does not work | Check that your numeric ID is in `ADMIN_IDS`, then restart the bot |
+| `Conflict: terminated by other getUpdates` | Another instance uses the same token; stop one of them |
+| Views always "not available" | Expected: Instagram requires login. Use **Update Views** with your Insights number |
+| Bot stops after a while on Termux | Run `termux-wake-lock` and disable battery optimization |
 
 ---
 
-## 🧩 কাস্টমাইজ
+## 🧩 Customising
 
-- নতুন লেখা/ভাষা: `texts.py`
-- বাটন ও মেনু: `keyboards/menus.py`
-- লক্ষ্যের তালিকা: `keyboards/menus.py`-এর `TARGETS`
-- নতুন ফিচার: `handlers/`-এ ফাইল যোগ করে `bot.py`-এ রেজিস্টার করুন
+- Text and translations: `texts.py`
+- Buttons and menus: `keyboards/menus.py`
+- Target options: `TARGETS` in `keyboards/menus.py`
+- New features: add a file in `handlers/` and register it in `bot.py`
 
-## 📄 লাইসেন্স
-আপনার পছন্দমতো লাইসেন্স যোগ করুন (যেমন MIT)।
+## 📄 License
+Add a license of your choice (for example MIT).
