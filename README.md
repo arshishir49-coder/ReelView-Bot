@@ -58,6 +58,18 @@ ReelView-Bot/
 
 ---
 
+## ⚡ Quick setup (one command)
+
+After cloning, run the setup script. It asks for your bot token and admin ID, writes `.env`, installs everything and starts the bot:
+
+```bash
+git clone https://github.com/arshishir49-coder/ReelView-Bot.git
+cd ReelView-Bot
+bash setup.sh
+```
+
+---
+
 ## 🚀 Installation (desktop / laptop)
 
 ### 1. Get a bot token
