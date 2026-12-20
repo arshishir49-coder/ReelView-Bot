@@ -6,6 +6,7 @@ from typing import Sequence
 
 from telegram import InlineKeyboardButton as Btn
 from telegram import InlineKeyboardMarkup as Markup
+from telegram import KeyboardButton, ReplyKeyboardMarkup
 
 from texts import t
 from utils import fmt_num, reel_progress
@@ -24,21 +25,16 @@ def language_kb() -> Markup:
     return Markup([[Btn("🇧🇩 বাংলা", callback_data="lang:bn"), Btn("🇬🇧 English", callback_data="lang:en")]])
 
 
-def main_menu(lang: str, admin: bool = False) -> Markup:
+def main_menu(lang: str, admin: bool = False) -> ReplyKeyboardMarkup:
+    """Persistent keyboard shown in the typing area (not under a message)."""
     rows = [
-        [Btn(t(lang, "btn_add"), callback_data="menu:add")],
-        [
-            Btn(t(lang, "btn_my_reels"), callback_data="menu:myreels"),
-            Btn(t(lang, "btn_dashboard"), callback_data="menu:dashboard"),
-        ],
-        [
-            Btn(t(lang, "btn_language"), callback_data="menu:lang"),
-            Btn(t(lang, "btn_help"), callback_data="menu:help"),
-        ],
+        [KeyboardButton(t(lang, "btn_add"))],
+        [KeyboardButton(t(lang, "btn_my_reels")), KeyboardButton(t(lang, "btn_dashboard"))],
+        [KeyboardButton(t(lang, "btn_language")), KeyboardButton(t(lang, "btn_help"))],
     ]
     if admin:
-        rows.append([Btn(t(lang, "btn_admin"), callback_data="menu:admin")])
-    return Markup(rows)
+        rows.append([KeyboardButton(t(lang, "btn_admin"))])
+    return ReplyKeyboardMarkup(rows, resize_keyboard=True, is_persistent=True)
 
 
 def home_kb(lang: str) -> Markup:

@@ -17,6 +17,7 @@ TEXTS: dict[str, dict[str, str]] = {
             "<i>This bot only tracks real, organic views. It never creates fake views.</i>\n\n"
             "Choose an option below 👇"
         ),
+        "main_menu": "🏠 <b>Main menu</b>\nChoose an option from the keyboard below 👇",
         "help": (
             "ℹ️ <b>How it works</b>\n\n"
             "1️⃣ Tap <b>Add Reel</b> and send your public Instagram Reel link.\n"
@@ -204,6 +205,7 @@ TEXTS: dict[str, dict[str, str]] = {
             "<i>এই বট শুধু আসল (অর্গানিক) ভিউ ট্র্যাক করে। কখনও ভুয়া ভিউ তৈরি করে না।</i>\n\n"
             "নিচের অপশন থেকে বেছে নিন 👇"
         ),
+        "main_menu": "🏠 <b>মূল মেনু</b>\nনিচের কিবোর্ড থেকে একটি অপশন বেছে নিন 👇",
         "help": (
             "ℹ️ <b>কীভাবে কাজ করে</b>\n\n"
             "1️⃣ <b>Reel যোগ করুন</b> চাপুন এবং আপনার পাবলিক Instagram Reel-এর লিংক পাঠান।\n"

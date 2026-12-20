@@ -212,7 +212,7 @@ async def my_reels(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     lang = get_lang(context)
     user = update.effective_user
     context.user_data.pop("state", None)
-    data = update.callback_query.data
+    data = update.callback_query.data if update.callback_query else ""
     page = int(data.rsplit(":", 1)[1]) if data.startswith("reels:page:") else 0
 
     db = get_db(context)
